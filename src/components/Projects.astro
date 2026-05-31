@@ -1,0 +1,26 @@
+---
+import { projects } from '../data/projects';
+---
+<section id="projects" class="section-panel">
+  <div data-reveal class="reveal mb-8">
+    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-coral">Projects</p>
+    <h2 class="font-display text-3xl font-black text-ink sm:text-4xl">What I built recently</h2>
+  </div>
+
+  <div id="projectsGrid" class="grid gap-6 md:grid-cols-2">
+    {projects.map((project, index) => (
+      <article class="glass-card story-card tilt-card reveal rounded-3xl p-6" data-reveal data-tilt data-cheer={`${project.title} highlighted.`}>
+        <p class="text-xs font-semibold uppercase tracking-wider text-coral">
+          Project {String(index + 1).padStart(2, '0')}
+        </p>
+        <h3 class="mt-2 font-display text-2xl font-bold text-ink">{project.title}</h3>
+        <p class="mt-2 text-sm font-medium text-teal">Tech: {project.stack}</p>
+        <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/80">
+          {project.highlights.map((item) => (
+            <li class="rounded-lg bg-white/60 px-3 py-2">{item}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

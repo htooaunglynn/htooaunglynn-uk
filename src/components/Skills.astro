@@ -1,0 +1,31 @@
+---
+import { skillGroups } from '../data/skills';
+---
+<section id="skills" class="section-panel">
+  <div data-reveal class="reveal mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-coral">Technical Skills</p>
+      <h2 class="font-display text-3xl font-black text-ink sm:text-4xl">Backend depth + full-stack delivery</h2>
+    </div>
+    <p class="max-w-md text-sm text-ink/70">
+      Hover over any skill card and the smile widget reacts. The stack below mirrors your resume categories.
+    </p>
+  </div>
+
+  <div id="skillsGrid" class="grid gap-5 lg:grid-cols-2">
+    {skillGroups.map((group) => (
+      <article class="glass-card story-card tilt-card p-6 reveal" data-reveal data-tilt data-cheer={`${group.title} loaded.`}>
+        <p class="text-xs font-semibold uppercase tracking-wider text-teal">{group.title}</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {group.items.map((item) => (
+            <li>
+              <span class="pill inline-flex rounded-full px-3 py-1.5 text-xs font-medium text-ink/80" data-cheer={`${item} is part of the stack.`}>
+                {item}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

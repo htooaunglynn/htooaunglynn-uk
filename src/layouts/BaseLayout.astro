@@ -1,0 +1,125 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { projects } from '../data/projects';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = 'Htoo Aung Lynn | Application Developer',
+  description = 'Htoo Aung Lynn is a backend-focused Application Developer building scalable web applications with Laravel, Node.js, NestJS, Next.js, Docker, and CI/CD.',
+  image = 'https://htooaunglynn.uk/og.svg',
+} = Astro.props;
+
+const siteUrl = 'https://htooaunglynn.uk';
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Htoo Aung Lynn',
+  jobTitle: 'Application Developer',
+  url: `${siteUrl}/`,
+  image: `${siteUrl}/image.jpg`,
+  email: 'mailto:htooaunglynn5@gmail.com',
+  address: { '@type': 'PostalAddress', addressCountry: 'MM' },
+  sameAs: [
+    'https://github.com/htooaunglynn',
+    'https://linkedin.com/in/htoo-aung-lynn',
+  ],
+  knowsAbout: [
+    'Laravel', 'Node.js', 'NestJS', 'Next.js',
+    'REST API Development', 'Docker', 'CI/CD',
+    'PostgreSQL', 'Redis', 'TypeScript',
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Htoo Aung Lynn Portfolio',
+  url: `${siteUrl}/`,
+  author: { '@type': 'Person', name: 'Htoo Aung Lynn' },
+  inLanguage: 'en',
+};
+
+const projectsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Projects by Htoo Aung Lynn',
+  itemListElement: projects.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'SoftwareSourceCode',
+      name: p.title,
+      programmingLanguage: p.stack,
+      description: p.highlights.join(' '),
+      author: { '@type': 'Person', name: 'Htoo Aung Lynn' },
+    },
+  })),
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Htoo Aung Lynn, Web Developer, Application Developer, Backend Developer, Full-Stack Developer, Laravel, Node.js, NestJS, Next.js, REST API, Docker, CI/CD"
+    />
+    <meta name="author" content="Htoo Aung Lynn" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta
+      property="og:description"
+      content="Backend-focused Application Developer building production-ready systems, APIs, and scalable cloud deployments."
+    />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Htoo Aung Lynn Portfolio" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Htoo Aung Lynn portfolio preview" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta
+      name="twitter:description"
+      content="Backend-focused Application Developer building production-ready systems, APIs, and scalable cloud deployments."
+    />
+    <meta name="twitter:image" content={image} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(projectsSchema)} />
+
+    <link rel="shortcut icon" href="/fav.ico" type="image/x-icon" />
+    <link rel="icon" href="/fav.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/fav.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#14b8a6" />
+    <meta name="generator" content={Astro.generator} />
+    <ClientRouter />
+  </head>
+  <body class="font-body overflow-x-hidden">
+    <div class="grain" aria-hidden="true"></div>
+    <div id="scrollProgress" class="scroll-line" aria-hidden="true"></div>
+    <slot />
+    <script>
+      import '../scripts/interactivity.ts';
+    </script>
+  </body>
+</html>

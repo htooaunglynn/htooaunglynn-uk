@@ -1,0 +1,12 @@
+{
+  "name": "Htoo Aung Lynn — Application Developer",
+  "short_name": "Htoo Aung Lynn",
+  "description": "Backend-focused Application Developer building scalable web applications with Laravel, Node.js, NestJS, and Next.js.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14b8a6",
+  "icons": [
+    { "src": "/fav.ico", "sizes": "any", "type": "image/x-icon" }
+  ]
+}
