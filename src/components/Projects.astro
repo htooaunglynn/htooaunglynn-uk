@@ -7,20 +7,37 @@ import { projects } from '../data/projects';
     <h2 class="font-display text-3xl font-black text-ink sm:text-4xl">What I built recently</h2>
   </div>
 
-  <div id="projectsGrid" class="grid gap-6 md:grid-cols-2">
+  <div id="projectsGrid" class="grid max-w-4xl gap-6">
     {projects.map((project, index) => (
-      <article class="glass-card story-card tilt-card reveal rounded-3xl p-6" data-reveal data-tilt data-cheer={`${project.title} highlighted.`}>
-        <p class="text-xs font-semibold uppercase tracking-wider text-coral">
-          Project {String(index + 1).padStart(2, '0')}
-        </p>
-        <h3 class="mt-2 font-display text-2xl font-bold text-ink">{project.title}</h3>
-        <p class="mt-2 text-sm font-medium text-teal">Tech: {project.stack}</p>
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noreferrer"
+        class="project-link-card glass-card story-card tilt-card reveal block rounded-3xl p-6 text-inherit no-underline"
+        data-reveal
+        data-tilt
+        data-cheer={`Opening ${project.title}.`}
+        aria-label={`View live ${project.title} project`}
+      >
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-coral">
+              Project {String(index + 1).padStart(2, '0')}
+            </p>
+            <h3 class="mt-2 font-display text-2xl font-bold text-ink">{project.title}</h3>
+            <p class="mt-2 text-sm font-medium text-teal">Tech: {project.stack}</p>
+          </div>
+          <span class="live-project-button inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white" aria-hidden="true">
+            <span>View live</span>
+            <span class="live-project-button__arrow" aria-hidden="true">-&gt;</span>
+          </span>
+        </div>
         <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/80">
           {project.highlights.map((item) => (
             <li class="rounded-lg bg-white/60 px-3 py-2">{item}</li>
           ))}
         </ul>
-      </article>
+      </a>
     ))}
   </div>
 </section>

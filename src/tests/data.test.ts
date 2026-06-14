@@ -19,6 +19,13 @@ describe("projects data", () => {
     });
   });
 
+  it("every project has a valid live URL", () => {
+    projects.forEach((p: Project) => {
+      expect(p.url).toMatch(/^https:\/\//);
+      expect(() => new URL(p.url)).not.toThrow();
+    });
+  });
+
   it("every project has at least one highlight", () => {
     projects.forEach((p: Project) => {
       expect(p.highlights.length).toBeGreaterThan(0);
